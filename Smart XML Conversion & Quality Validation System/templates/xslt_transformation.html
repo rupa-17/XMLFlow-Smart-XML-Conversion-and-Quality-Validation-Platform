@@ -1,0 +1,410 @@
+
+{% extends "base.html" %}
+
+{% block title %}XSLT Transformation | XMLFlow{% endblock %}
+
+{% block content %}
+
+<style>
+.xslt-page {
+    padding: 10px 5px 30px;
+}
+
+.xslt-heading {
+    margin-bottom: 25px;
+}
+
+.xslt-heading h1 {
+    color: #173c68;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.xslt-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.xslt-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(20, 50, 80, 0.05);
+}
+
+.xslt-card h2 {
+    color: #173c68;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.xslt-description {
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.xslt-upload {
+    border: 2px dashed #b9cce0;
+    background: #f7faff;
+    border-radius: 10px;
+    padding: 28px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.xslt-upload-icon {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.xslt-upload label {
+    display: block;
+    color: #173c68;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.xslt-upload input {
+    max-width: 100%;
+}
+
+.xslt-btn {
+    background: #173c68;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.xslt-btn:hover {
+    background: #24588c;
+}
+
+.xslt-success {
+    border-left: 5px solid #198754;
+}
+
+.xslt-success-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.xslt-success-icon {
+    background: #e8f7ee;
+    color: #198754;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.xslt-file-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.xslt-file-box {
+    background: #f5f8fc;
+    padding: 15px;
+    border-radius: 8px;
+    min-width: 0;
+}
+
+.xslt-file-box small {
+    display: block;
+    color: #718096;
+    margin-bottom: 7px;
+}
+
+.xslt-file-box strong {
+    color: #173c68;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.xslt-output-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.xslt-output-heading h3 {
+    color: #173c68;
+    font-size: 17px;
+    margin: 0;
+}
+
+.xslt-code {
+    background: #102b4d;
+    color: #d8e8f8;
+    padding: 20px;
+    border-radius: 9px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre;
+    max-height: 450px;
+}
+
+.xslt-error {
+    border-left: 5px solid #dc3545;
+}
+
+.xslt-error p {
+    color: #dc3545;
+}
+
+.xslt-note {
+    color: #198754;
+    background: #eaf7ef;
+    padding: 12px 15px;
+    border-radius: 7px;
+    margin-top: 17px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .xslt-file-info {
+        grid-template-columns: 1fr;
+    }
+
+    .xslt-card {
+        padding: 18px;
+    }
+}
+</style>
+
+<div class="xslt-page">
+
+    <!-- PAGE HEADING -->
+
+    <div class="xslt-heading">
+        <h1>XSLT Transformation</h1>
+        <p>
+            Transform XML documents into different output formats
+            using Extensible Stylesheet Language Transformations.
+        </p>
+    </div>
+
+
+    <!-- XML UPLOAD SECTION -->
+
+    <div class="xslt-card">
+
+        <h2>Upload XML Document</h2>
+
+        <p class="xslt-description">
+            Select an XML file to begin the transformation process.
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('xslt_transformation') }}"
+              enctype="multipart/form-data">
+
+            <div class="xslt-upload">
+
+                <div class="xslt-upload-icon">📄</div>
+
+                <label for="xml_file">
+                    Select XML File
+                </label>
+
+                <input
+                    type="file"
+                    id="xml_file"
+                    name="xml_file"
+                    accept=".xml"
+                    required
+                >
+
+                <p class="xslt-description"
+                   style="margin: 12px 0 0;">
+                    Supported file format: XML
+                </p>
+
+            </div>
+
+<!-- OUTPUT FORMAT DROPDOWN -->
+
+<div class="form-group" style="margin-bottom: 22px;">
+
+    <label for="output_format"
+           style="display: block;
+                  color: #173c68;
+                  font-weight: 600;
+                  margin-bottom: 10px;">
+        Choose Output Format
+    </label>
+
+    <select
+        id="output_format"
+        name="output_format"
+        required
+        style="
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #ffffff;
+            color: #173c68;
+            font-size: 14px;
+        "
+    >
+        <option value="html">XML to HTML</option>
+        <option value="xml" selected>XML to XML</option>
+        <option value="json">XML to JSON</option>
+        <option value="csv">XML to CSV</option>
+        <option value="txt">XML to TXT</option>
+        <option value="pdf">XML to PDF</option>
+    </select>
+
+</div>
+
+
+            <button type="submit" class="xslt-btn">
+                ⚡ Convert 
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- ERROR SECTION -->
+
+    {% if error %}
+
+    <div class="xslt-card xslt-error">
+
+        <h2>Transformation Failed</h2>
+
+        <p>{{ error }}</p>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- SUCCESS RESULT SECTION -->
+
+  {% if output_filename %}
+
+    <div class="xslt-card xslt-success">
+
+        <div class="xslt-success-heading">
+
+            <div class="xslt-success-icon">✓</div>
+
+            <div>
+                <h2 style="margin: 0;">
+                    Transformation Successful
+                </h2>
+
+                <p class="xslt-description"
+                   style="margin: 5px 0 0;">
+                    Your XML document has been transformed successfully.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- FILE DETAILS -->
+
+        <div class="xslt-file-info">
+
+            <div class="xslt-file-box">
+                <small>INPUT FILE</small>
+                <strong>{{ filename }}</strong>
+            </div>
+
+            <div class="xslt-file-box">
+                <small>OUTPUT FILE</small>
+                <strong>{{ output_filename }}</strong>
+            </div>
+
+        </div>
+
+
+        <!-- TRANSFORMED XML PREVIEW -->
+        
+<div class="xslt-output-heading">
+
+    <h3>Converted Output Preview</h3>
+
+    <span style="
+        background: #e8f0fa;
+        color: #173c68;
+        padding: 5px 11px;
+        border-radius: 5px;
+        font-size: 11px;
+        font-weight: 600;
+    ">
+        {{ output_format|upper }} OUTPUT
+    </span>
+
+</div>
+
+
+        {% if is_pdf %}
+
+    <iframe
+        src="{{ preview_url }}"
+        width="100%"
+        height="600"
+        style="
+            border: 1px solid #dbe3ed;
+            border-radius: 10px;
+            background: white;
+        ">
+    </iframe>
+
+{% else %}
+
+    <pre class="xslt-code">{{ transformed_xml }}</pre>
+
+{% endif %}
+
+<div style="margin-top: 18px;">
+
+    <a
+        href="{{ download_url }}"
+        class="xslt-btn"
+        style="
+            display: inline-block;
+            text-decoration: none;
+        ">
+
+        ⬇ Download {{ output_format|upper }}
+
+    </a>
+
+</div>
+
+        <div class="xslt-note">
+           ✓ {{ output_format|upper }} conversion completed and output saved successfully.
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

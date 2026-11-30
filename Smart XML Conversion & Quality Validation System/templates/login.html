@@ -1,0 +1,382 @@
+
+{% extends "auth_base.html" %}
+
+{% block title %}Login | XMLFlow{% endblock %}
+
+{% block extra_css %}
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    .login-split-page {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #ffffff;
+    }
+
+    /* LEFT BRANDING PANEL */
+
+    .login-brand-panel {
+        background: linear-gradient(145deg, #071b3a, #103c75);
+        color: white;
+        padding: 55px 65px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .login-brand-logo {
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .login-brand-logo i {
+        color: #45a5ff;
+        margin-right: 10px;
+    }
+
+    .login-brand-content {
+        max-width: 500px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .login-brand-content h1 {
+        font-size: 48px;
+        line-height: 1.2;
+        margin-bottom: 22px;
+        font-weight: 750;
+    }
+
+    .login-brand-content h1 span {
+        color: #54aaff;
+    }
+
+    .login-brand-content p {
+        font-size: 17px;
+        line-height: 1.8;
+        color: #c7d8ee;
+    }
+
+    .login-brand-features {
+        margin-top: 35px;
+    }
+
+    .login-feature {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin: 19px 0;
+        color: #e1edff;
+        font-size: 15px;
+    }
+
+    .login-feature i {
+        color: #55b1ff;
+        font-size: 18px;
+        width: 24px;
+    }
+
+    .login-brand-bottom {
+        color: #a9c2e2;
+        font-size: 13px;
+    }
+
+    .login-brand-decoration {
+        position: absolute;
+        width: 380px;
+        height: 380px;
+        border: 1px solid rgba(255,255,255,0.09);
+        border-radius: 50%;
+        right: -130px;
+        bottom: -150px;
+        box-shadow: 0 0 0 45px rgba(255,255,255,0.025),
+                    0 0 0 90px rgba(255,255,255,0.02);
+    }
+
+    /* RIGHT LOGIN PANEL */
+
+    .login-form-panel {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 45px;
+        background: #ffffff;
+    }
+
+    .login-form-card {
+        width: 100%;
+        max-width: 430px;
+    }
+
+    .login-mobile-logo {
+        display: none;
+    }
+
+    .login-form-card h2 {
+        font-size: 34px;
+        color: #102b50;
+        margin: 0 0 10px;
+    }
+
+    .login-subtitle {
+        color: #7b8799;
+        font-size: 15px;
+        margin-bottom: 38px;
+    }
+
+    .login-form-card label {
+        display: block;
+        color: #243b5b;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 9px;
+    }
+
+    .login-input-group {
+        margin-bottom: 23px;
+    }
+
+    .login-input-box {
+        position: relative;
+    }
+
+    .login-input-box i {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #8797ad;
+    }
+
+    .login-input-box input {
+        width: 100%;
+        height: 53px;
+        padding: 0 16px 0 46px;
+        border: 1px solid #dce4ef;
+        border-radius: 9px;
+        outline: none;
+        font-size: 14px;
+        background: #fbfcfe;
+        transition: 0.2s;
+    }
+
+    .login-input-box input:focus {
+        border-color: #2678d8;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(38,120,216,0.10);
+    }
+
+    .login-submit-button {
+        width: 100%;
+        height: 54px;
+        border: none;
+        border-radius: 9px;
+        background: linear-gradient(90deg, #1769c2, #2589ee);
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 12px;
+        box-shadow: 0 7px 18px rgba(37,137,238,0.22);
+        transition: 0.2s;
+    }
+
+    .login-submit-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(37,137,238,0.3);
+    }
+
+    .login-create-account {
+        text-align: center;
+        margin-top: 30px;
+        color: #7b8799;
+        font-size: 14px;
+    }
+
+    .login-create-account a {
+        color: #176dcc;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .login-create-account a:hover {
+        text-decoration: underline;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 850px) {
+        .login-split-page {
+            grid-template-columns: 1fr;
+        }
+
+        .login-brand-panel {
+            display: none;
+        }
+
+        .login-form-panel {
+            min-height: 100vh;
+            padding: 30px 22px;
+        }
+
+        .login-mobile-logo {
+            display: block;
+            color: #1769c2;
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 45px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .login-form-card h2 {
+            font-size: 29px;
+        }
+
+        .login-form-panel {
+            padding: 25px 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="login-split-page">
+
+    <!-- LEFT BRANDING PANEL -->
+
+    <section class="login-brand-panel">
+
+        <div class="login-brand-logo">
+            <i class="fa-solid fa-code"></i> XMLFlow
+        </div>
+
+        <div class="login-brand-content">
+
+            <h1>
+                Transform Your XML
+                <span>Workflow.</span>
+            </h1>
+
+            <p>
+                A smarter way to convert, validate and manage
+                XML data with accuracy, speed and confidence.
+            </p>
+
+            <div class="login-brand-features">
+
+                <div class="login-feature">
+                    <i class="fa-solid fa-circle-check"></i>
+                    XML Validation & Quality Checks
+                </div>
+
+                <div class="login-feature">
+                    <i class="fa-solid fa-code-branch"></i>
+                    Advanced XML Transformation
+                </div>
+
+                <div class="login-feature">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Smart XML Data Extraction
+                </div>
+
+                <div class="login-feature">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Reports & Processing History
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="login-brand-bottom">
+            © 2026 XMLFlow. Smart XML Management System.
+        </div>
+
+        <div class="login-brand-decoration"></div>
+
+    </section>
+
+
+    <!-- RIGHT LOGIN PANEL -->
+
+    <section class="login-form-panel">
+
+        <div class="login-form-card">
+
+            <div class="login-mobile-logo">
+                <i class="fa-solid fa-code"></i> XMLFlow
+            </div>
+
+            <h2>Welcome Back!</h2>
+
+            <p class="login-subtitle">
+                Enter your account details to continue.
+            </p>
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <div class="login-input-group">
+
+                    <label for="email">Email Address</label>
+
+                    <div class="login-input-box">
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="login-input-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="login-input-box">
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="login-submit-button">
+                    Sign In <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+
+            <div class="login-create-account">
+                Don't have an account?
+                <a href="{{ url_for('signup') }}">Create Account</a>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

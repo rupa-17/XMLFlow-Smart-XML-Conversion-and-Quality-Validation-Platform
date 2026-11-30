@@ -1,0 +1,299 @@
+
+{% extends "base.html" %}
+
+{% block title %}Processing History | XMLFlow{% endblock %}
+
+{% block heading %}Processing History{% endblock %}
+
+{% block extra_css %}
+<style>
+.history-page {
+    padding: 10px 5px 30px;
+    color: #172b4d;
+}
+
+.history-heading {
+    margin-bottom: 25px;
+}
+
+.history-heading h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.history-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.history-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.history-stat {
+    background: #fff;
+    border: 1px solid #e5edf7;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(30,80,140,0.04);
+}
+
+.history-stat i {
+    color: #2878d0;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.history-stat h3 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.history-stat p {
+    color: #8290a5;
+    font-size: 13px;
+}
+
+.history-table-card {
+    background: #fff;
+    border: 1px solid #e5edf7;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(30,80,140,0.04);
+}
+
+.history-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.history-table-header h3 {
+    font-size: 17px;
+}
+
+.history-search {
+    padding: 10px 13px;
+    border: 1px solid #dce6f2;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+}
+
+.history-table-wrapper {
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.history-table th {
+    background: #f3f7fc;
+    color: #61738c;
+    text-align: left;
+    padding: 14px;
+    font-size: 12px;
+}
+
+.history-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #edf1f7;
+    font-size: 13px;
+}
+
+.history-empty {
+    text-align: center;
+    padding: 45px 15px;
+    color: #8290a5;
+}
+
+.history-empty i {
+    font-size: 38px;
+    color: #a8c9ed;
+    margin-bottom: 15px;
+}
+
+.history-empty h3 {
+    color: #344b68;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.history-empty p {
+    font-size: 13px;
+}
+
+.history-upload-button {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 11px 20px;
+    background: #2878d0;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.history-upload-button:hover {
+    background: #155eae;
+}
+
+@media (max-width: 700px) {
+    .history-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .history-table-card {
+        padding: 16px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="history-page">
+
+    <div class="history-heading">
+        <h2>Your XML Processing Activity</h2>
+        <p>Track your uploaded files and their conversion results.</p>
+    </div>
+
+    <div class="history-summary">
+
+        <div class="history-stat">
+            <i class="fa-solid fa-file-code"></i>
+            <h3>{{ total|default(0) }}</h3>
+            <p>Total XML Files</p>
+        </div>
+
+        <div class="history-stat">
+            <i class="fa-solid fa-circle-check"></i>
+            <h3>{{ success|default(0) }}</h3>
+            <p>Successful Conversions</p>
+        </div>
+
+        <div class="history-stat">
+            <i class="fa-solid fa-circle-xmark"></i>
+            <h3>{{ failed|default(0) }}</h3>
+            <p>Failed Conversions</p>
+        </div>
+
+    </div>
+
+    <div class="history-table-card">
+
+        <div class="history-table-header">
+            <h3>Recent Processing History</h3>
+            <input
+                type="search"
+                class="history-search"
+                id="historySearch"
+                placeholder="Search XML files..."
+            >
+        </div>
+
+        <div class="history-table-wrapper">
+
+            <table class="history-table" id="historyTable">
+
+                <thead>
+                    <tr>
+                        <th>XML FILE</th>
+                        <th>STATUS</th>
+                        <th>MESSAGE</th>
+                        <th>OUTPUT FILE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in results|default([]) %}
+
+                    <tr>
+                        <td>{{ item.filename }}</td>
+
+                        <td>
+                            {% if item.status|upper == "SUCCESS" %}
+                                <span style="color:#16834b;font-weight:600;">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Success
+                                </span>
+                            {% else %}
+                                <span style="color:#d14343;font-weight:600;">
+                                    <i class="fa-solid fa-circle-xmark"></i>
+                                    Failed
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ item.message }}</td>
+
+                        <td>
+                            {% if item.output_file %}
+                                <a href="{{ url_for('view_output', filename=item.output_file) }}">
+                                    View XML
+                                </a>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4">
+                            <div class="history-empty">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                                <h3>No Processing History Yet</h3>
+                                <p>Your XML processing records will appear here.</p>
+
+                                <a href="{{ url_for('upload') }}"
+                                   class="history-upload-button">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    Upload XML File
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+document.getElementById("historySearch").addEventListener("input", function () {
+
+    let searchValue = this.value.toLowerCase();
+
+    document.querySelectorAll("#historyTable tbody tr").forEach(function (row) {
+
+        row.style.display = row.innerText.toLowerCase().includes(searchValue)
+            ? ""
+            : "none";
+
+    });
+
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+SMART XML BATCH PROCESSING REPORT
+=============================================
+Date and Time: 2026-11-28 11:31:48.644228
+
+File: employee2.xml
+DTD Validation: SUCCESS
+Source XSD Validation: SUCCESS
+Target XSD Validation: SUCCESS
+Status: SUCCESS
+Output: employee2_target.xml
+
+File: employee3.xml
+DTD Validation: SUCCESS
+Source XSD Validation: SUCCESS
+Target XSD Validation: SUCCESS
+Status: SUCCESS
+Output: employee3_target.xml
+
+File: employee_source.xml
+DTD Validation: SUCCESS
+Source XSD Validation: SUCCESS
+Target XSD Validation: SUCCESS
+Status: SUCCESS
+Output: employee_source_target.xml
+
+=============================================
+BATCH SUMMARY
+Total Files: 3
+Successful: 3
+Failed: 0

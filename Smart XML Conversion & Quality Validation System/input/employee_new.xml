@@ -1,0 +1,7 @@
+<Employee>
+    <EmpID>101</EmpID>
+    <EmpName>Rahul</EmpName>
+    <Department>IT</Department>
+    <Salary>45000</Salary>
+    <Location>Chennai</Location>
+</Employee>

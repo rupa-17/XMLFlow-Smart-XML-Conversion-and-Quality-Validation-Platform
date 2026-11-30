@@ -1,0 +1,245 @@
+
+{% extends "base.html" %}
+
+{% block title %}XPath Advanced Search | XMLFlow{% endblock %}
+
+{% block heading %}XPath Advanced Search{% endblock %}
+
+{% block content %}
+
+<style>
+.xpath-container {
+    width: 100%;
+    padding: 25px;
+}
+
+.xpath-card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+.xpath-card h2 {
+    color: #172b4d;
+    margin-bottom: 10px;
+}
+
+.xpath-description {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.xpath-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.xpath-form label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.xpath-form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.xpath-examples {
+    background: #f1f5f9;
+    padding: 15px;
+    border-radius: 8px;
+    color: #475569;
+    line-height: 1.9;
+    margin-top: 15px;
+}
+
+.xpath-search-btn {
+    background: #2457d6;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.xpath-search-btn:hover {
+    background: #1743ad;
+}
+
+.xpath-error {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.xpath-success {
+    background: #dcfce7;
+    color: #166534;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.xpath-result {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 18px;
+}
+
+.xpath-result h3 {
+    color: #2457d6;
+    margin-bottom: 12px;
+}
+
+.xpath-result table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.xpath-result th,
+.xpath-result td {
+    padding: 11px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.xpath-result th {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.xpath-empty {
+    color: #64748b;
+    padding: 18px 0;
+}
+</style>
+
+<div class="xpath-container">
+
+    <div class="xpath-card">
+
+        <h2>XML Data Search</h2>
+
+        <p class="xpath-description">
+            Search any uploaded XML file using XPath expressions.
+            Enter an expression to find specific elements or values.
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('xpath_search') }}"
+              class="xpath-form">
+
+            <input type="hidden" name="search_type" value="xpath">
+
+            <div>
+                <label for="search_value">
+                    Enter XPath Expression
+                </label>
+
+                <input
+                    type="text"
+                    name="search_value"
+                    id="search_value"
+                    placeholder="Example: //student/name"
+                    value="{{ search_value }}"
+                    required
+                >
+            </div>
+
+            <div class="xpath-examples">
+                <strong>XPath Examples:</strong><br>
+                <code>//student</code> – Find all student elements<br>
+                <code>//name</code> – Find all name elements<br>
+                <code>//student/name</code> – Find student names<br>
+                <code>//employee[@id='101']</code> – Find employee by ID<br>
+                <code>//price/text()</code> – Find price values
+            </div>
+
+            <button type="submit" class="xpath-search-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search XML Data
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if error %}
+
+        <div class="xpath-error">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+    {% if request.method == "POST" and not error %}
+
+        <div class="xpath-card">
+
+            <h2>Search Results</h2>
+
+            {% if results %}
+
+                <div class="xpath-success">
+                    {{ results|length }} XML file(s) contain matching results.
+                </div>
+
+                {% for result in results %}
+
+                    <div class="xpath-result">
+
+                        <h3>
+                            <i class="fa-solid fa-file-code"></i>
+                            {{ result.filename }}
+                        </h3>
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>XML Element</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for detail in result.details %}
+                                    <tr>
+                                        <td>{{ detail.tag }}</td>
+                                        <td>{{ detail.value }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="xpath-empty">
+                    No matching results found in the uploaded XML files.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}XMLFlow{% endblock %}</title>
+
+    <!-- Connect external CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-code"></i>
+            XML<span>Flow</span>
+        </div>
+
+        
+
+<nav class="sidebar-menu">
+
+    <a href="/" class="{% if request.path == '/' %}active{% endif %}">
+        <i class="fa-solid fa-house"></i>
+        &nbsp; Dashboard
+    </a>
+
+    <a href="/upload" class="{% if request.path == '/upload' %}active{% endif %}">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        &nbsp; Upload &amp; Convert
+    </a>
+
+    <a href="/dtd-xsd-validation">
+        <i class="fa-solid fa-file-circle-check"></i>
+        &nbsp; DTD &amp; XSD Validation
+    </a>
+
+    <a href="/xslt-transformation">
+        <i class="fa-solid fa-file-code"></i>
+        &nbsp; XSLT Transformation
+    </a>
+
+    <a href="/xpath-search" class="{% if request.path == '/xpath-search' %}active{% endif %}">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        &nbsp; XPath Search
+    </a>
+
+    <a href="/compare-xml" class="{% if request.path == '/compare-xml' %}active{% endif %}">
+        <i class="fa-solid fa-code-compare"></i>
+        &nbsp; XML Comparison
+    </a>
+
+    <a href="/xml-tree">
+        <i class="fa-solid fa-sitemap"></i>
+        &nbsp; XML Tree Viewer
+    </a>
+
+    <a href="/history" class="{% if request.path == '/history' %}active{% endif %}">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        &nbsp; Processing History
+    </a>
+
+    <a href="{{ url_for('reports') }}">
+    <i class="fa-solid fa-file-lines"></i>
+    &nbsp; Reports
+</a>
+
+    <a href="/settings" class="{% if request.path == '/settings' %}active{% endif %}">
+        <i class="fa-solid fa-gear"></i>
+        &nbsp; Settings
+    </a>
+
+    <a href="/help" class="{% if request.path == '/help' %}active{% endif %}">
+        <i class="fa-solid fa-circle-question"></i>
+        &nbsp; Help
+    </a>
+
+</nav>
+
+
+
+        <!-- USER PROFILE -->
+        <div class="sidebar-user">
+
+            <div>
+                <i class="fa-solid fa-circle-user"
+                   style="font-size: 28px;"></i>
+            </div>
+
+            <div>
+                <strong>{{ session.get('user_name', 'Guest') }}</strong>
+                <br>
+                <a href="/logout"
+                   style="color: #dceaff; font-size: 12px;">
+                    Logout
+                </a>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN PAGE CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <h2>{% block heading %}XMLFlow Dashboard{% endblock %}</h2>
+                <p class="subtitle">
+                    Smart XML Conversion & Quality Validation Platform
+                </p>
+            </div>
+
+            <div>
+                <span>
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </span>
+            </div>
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- EACH PAGE CONTENT APPEARS HERE -->
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+
+<script>
+    // Display current date
+    document.getElementById("currentDate").textContent =
+        new Date().toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

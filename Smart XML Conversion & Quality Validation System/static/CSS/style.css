@@ -1,0 +1,715 @@
+
+/* ==================================
+   XMLFLOW - MAIN WEBSITE DESIGN
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: url("../images/dashboard-bg.png") center center / cover fixed no-repeat;
+    color: #172b4d;
+}
+
+/* ==================================
+   MAIN APPLICATION LAYOUT
+================================== */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 230px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #173c68, #102b4d);
+    color: white;
+    padding: 22px 15px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.sidebar-menu {
+    flex: 1;
+}
+
+.sidebar-user {
+    margin-top: auto;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-user strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.sidebar-user a {
+    display: inline-block;
+    margin-top: 5px;
+    text-decoration: none;
+}
+
+.sidebar-user a:hover {
+    color: #83c5ff !important;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    padding: 10px;
+    margin-bottom: 30px;
+}
+
+.logo span {
+    color: #55aaff;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar-menu a {
+    display: block;
+    color: #e7f0ff;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: #1769aa;
+    color: white;
+}
+
+.sidebar-user {
+    margin-top: auto;
+    padding: 18px 10px;
+    border-top: 1px solid #49617d;
+    font-size: 14px;
+}
+
+/* Main content */
+
+.main-content {
+    flex: 1;
+    padding: 28px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+h1, h2, h3 {
+    color: #173c68;
+}
+
+.subtitle {
+    color: #66758a;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+/* Welcome banner */
+
+.welcome-banner {
+    background: linear-gradient(110deg, #dcecff, #f5f9ff);
+    border-radius: 14px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+/* Statistic cards */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 24px 15px;
+    text-align: center;
+    border-radius: 11px;
+    border: 1px solid #e0e9f5;
+    box-shadow: 0 3px 10px rgba(30, 65, 110, 0.06);
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    margin-bottom: 9px;
+}
+
+.stat-card p {
+    color: #66758a;
+}
+
+/* General cards */
+
+.panel {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #e0e9f5;
+    box-shadow: 0 3px 12px rgba(30, 65, 110, 0.05);
+    margin-bottom: 22px;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #1769aa;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #10558d;
+}
+
+.btn-success {
+    background: #159447;
+}
+
+.btn-danger {
+    background: #df4e4e;
+}
+
+.btn-secondary {
+    background: #6551b5;
+}
+
+/* Forms and upload area */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #173c68;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dfed;
+    border-radius: 7px;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2686d3;
+}
+
+.upload-area {
+    background: #f4f8ff;
+    border: 2px dashed #2686d3;
+    border-radius: 12px;
+    padding: 45px 20px;
+    text-align: center;
+    margin: 20px 0;
+    width: 100%;
+    max-width: 100%;
+    display: block;
+}
+
+.upload-area h3 {
+    margin-bottom: 12px;
+}
+
+/* Tables */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 18px;
+}
+
+th {
+    background: #173c68;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 13px;
+    border: 1px solid #e0e5ed;
+}
+
+tr:hover td {
+    background: #f5f8fd;
+}
+
+/* Status labels */
+
+.status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-success {
+    background: #d8f4e1;
+    color: #16813e;
+}
+
+.status-failed {
+    background: #ffe0df;
+    color: #d43e3e;
+}
+
+/* Quick actions */
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.action-card {
+    background: #edf4ff;
+    padding: 25px 15px;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    color: #173c68;
+    border: 1px solid #dce8f8;
+}
+
+.action-card:hover {
+    background: #dcecff;
+}
+
+/* ==================================
+   AUTHENTICATION PAGES
+================================== */
+
+.auth-page {
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+    background: #ffffff;
+}
+
+/* Messages */
+
+.alert {
+    padding: 13px;
+    border-radius: 7px;
+    margin: 12px 0;
+    background: #e5f1ff;
+    color: #175b96;
+}
+
+.alert-error {
+    background: #ffe7e5;
+    color: #bd3030;
+}
+
+/* ==================================
+   PREMIUM XMLFLOW LOGIN DESIGN
+================================== */
+
+.login-split-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+}
+
+/* Left branding panel */
+
+.login-brand-panel {
+    background: linear-gradient(145deg, #071b3a, #103c75);
+    color: #ffffff;
+    padding: 55px 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-brand-logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.login-brand-logo i {
+    color: #45a5ff;
+    margin-right: 10px;
+}
+
+.login-brand-content {
+    max-width: 500px;
+    position: relative;
+    z-index: 2;
+}
+
+.login-brand-content h1 {
+    color: #f5f9ff !important;
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+    font-weight: 750;
+    text-shadow: 0 2px 12px rgba(160, 205, 255, 0.15);
+}
+
+.login-brand-content h1 span {
+    color: #83c5ff;
+    text-shadow: 0 0 16px rgba(83, 173, 255, 0.35);
+}
+
+.login-brand-content p {
+    color: #c7d8ee;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.login-brand-features {
+    margin-top: 35px;
+}
+
+.login-feature {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 19px 0;
+    color: #e1edff;
+    font-size: 15px;
+}
+
+.login-feature i {
+    color: #55b1ff;
+    font-size: 18px;
+    width: 24px;
+}
+
+.login-brand-bottom {
+    color: #a9c2e2;
+    font-size: 13px;
+}
+
+.login-brand-decoration {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 50%;
+    right: -130px;
+    bottom: -150px;
+    box-shadow:
+        0 0 0 45px rgba(255, 255, 255, 0.025),
+        0 0 0 90px rgba(255, 255, 255, 0.02);
+}
+
+/* Right login panel */
+
+.login-form-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px;
+    background: #ffffff;
+}
+
+.login-form-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 42px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(15, 45, 90, 0.09);
+}
+
+.login-form-card h2 {
+    color: #102b50;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.login-subtitle {
+    color: #7b8799;
+    font-size: 15px;
+    margin-bottom: 38px;
+}
+
+/* Email and password labels */
+
+.login-form-card label {
+    display: block;
+    color: #243b5b;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.login-input-group {
+    margin-bottom: 23px;
+}
+
+/* Input container */
+
+.login-input-box {
+    position: relative;
+    width: 100%;
+}
+
+/* Email and password icons */
+
+.login-input-box i {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8797ad;
+    font-size: 16px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Input fields - FIXED ICON SPACING */
+
+.login-input-box input {
+    display: block;
+    width: 100%;
+    height: 53px;
+    padding: 0 15px 0 55px !important;
+    border: 1px solid #dce4ef;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    background: #fbfcfe;
+    color: #243b5b;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+.login-input-box input::placeholder {
+    color: #98a5b6;
+    opacity: 1;
+}
+
+.login-input-box input:focus {
+    border-color: #2678d8;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(38, 120, 216, 0.10);
+}
+
+/* Submit button */
+
+.login-submit-button {
+    width: 100%;
+    height: 54px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #1769c2, #2589ee);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 12px;
+    box-shadow: 0 7px 18px rgba(37, 137, 238, 0.22);
+    transition: 0.2s;
+}
+
+.login-submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(37, 137, 238, 0.3);
+}
+
+/* Create account link */
+
+.login-create-account {
+    text-align: center;
+    margin-top: 30px;
+    color: #7b8799;
+    font-size: 14px;
+}
+
+.login-create-account a {
+    color: #176dcc;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-create-account a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile logo */
+
+.login-mobile-logo {
+    display: none;
+}
+
+/* ==================================
+   RESPONSIVE DESIGN
+================================== */
+
+@media (max-width: 900px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .actions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 850px) {
+
+    .login-split-page {
+        grid-template-columns: 1fr;
+    }
+
+    .login-brand-panel {
+        display: none;
+    }
+
+    .login-form-panel {
+        min-height: 100vh;
+        padding: 30px 22px;
+    }
+
+    .login-mobile-logo {
+        display: block;
+        color: #1769c2;
+        font-size: 25px;
+        font-weight: 800;
+        margin-bottom: 45px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .login-form-card {
+        padding: 25px 20px;
+    }
+
+    .login-form-card h2 {
+        font-size: 29px;
+    }
+
+    .login-form-panel {
+        padding: 25px 20px;
+    }
+}
+/* XMLFlow Dashboard Background Image */
+/* XMLFlow Dashboard Background Image */
+.dashboard-background {
+    min-height: 100vh;
+    padding: 20px;
+    border-radius: 14px;
+
+    background-image: url("../images/dashboard-bg.jpeg");
+    background-repeat: no-repeat;
+    background-position: right top;
+    background-size: 100% auto;
+
+}
+/* Full-width XML upload box */
+.upload-box {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.upload-container {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Upload page full-width layout */
+.upload-page,
+.upload-container,
+.upload-box,
+.upload-area {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.upload-page .panel {
+    width: 100%;
+}

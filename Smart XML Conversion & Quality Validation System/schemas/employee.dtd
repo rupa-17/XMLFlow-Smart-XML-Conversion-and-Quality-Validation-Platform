@@ -1,0 +1,7 @@
+<!ELEMENT Employee (EmpID, EmpName, Department, Salary, Location)>
+
+<!ELEMENT EmpID (#PCDATA)>
+<!ELEMENT EmpName (#PCDATA)>
+<!ELEMENT Department (#PCDATA)>
+<!ELEMENT Salary (#PCDATA)>
+<!ELEMENT Location (#PCDATA)>

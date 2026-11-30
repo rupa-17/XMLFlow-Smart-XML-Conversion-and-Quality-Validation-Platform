@@ -1,0 +1,359 @@
+
+{% extends "base.html" %}
+
+{% block title %}DTD & XSD Validation | XMLFlow{% endblock %}
+{% block heading %}DTD & XSD Validation{% endblock %}
+
+{% block extra_css %}
+<style>
+    .validation-page {
+        width: 100%;
+    }
+
+    .validation-card {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        margin-bottom: 22px;
+    }
+
+    .validation-title {
+        color: #173c68;
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .validation-description {
+        color: #64748b;
+        margin-bottom: 22px;
+    }
+
+    .schema-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .schema-box {
+        background: #f1f5f9;
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 4px solid #173c68;
+    }
+
+    .schema-box h3 {
+        color: #173c68;
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+
+    .schema-box p {
+        color: #64748b;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .upload-label {
+        display: block;
+        color: #173c68;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .file-input {
+        width: 100%;
+        padding: 13px;
+        border: 2px dashed #94a3b8;
+        border-radius: 8px;
+        background: #f8fafc;
+        margin-bottom: 20px;
+    }
+
+    .optional-text {
+        color: #64748b;
+        font-size: 13px;
+        font-weight: normal;
+    }
+
+    .validate-btn {
+        background: #173c68;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 7px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .validate-btn:hover {
+        background: #102b4d;
+    }
+
+    .error-message {
+        background: #fee2e2;
+        color: #b91c1c;
+        padding: 14px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .result-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
+        padding: 18px;
+        margin-top: 15px;
+    }
+
+    .result-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    .result-header h3 {
+        color: #173c68;
+        font-size: 17px;
+        margin: 0;
+    }
+
+    .status {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .status.success {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .status.failed {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .status.skipped {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .result-message {
+        color: #475569;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .file-name {
+        color: #173c68;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .validation-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 7px;
+        text-decoration: none;
+        background: #173c68;
+        color: white;
+        font-weight: 600;
+    }
+
+    .action-btn:hover {
+        background: #102b4d;
+        color: white;
+    }
+
+    .action-btn.secondary {
+        background: #e2e8f0;
+        color: #173c68;
+    }
+
+    .action-btn.secondary:hover {
+        background: #cbd5e1;
+    }
+
+    @media (max-width: 650px) {
+        .schema-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="validation-page">
+
+    <div class="validation-card">
+
+        <h2 class="validation-title">
+            <i class="fa-solid fa-shield-halved"></i>
+            XML Schema Validation
+        </h2>
+
+        <p class="validation-description">
+            Validate any XML document against its matching DTD and XSD
+            schemas to check its structure and data correctness.
+        </p>
+
+        <div class="schema-grid">
+
+            <div class="schema-box">
+                <h3>
+                    <i class="fa-solid fa-file-code"></i>
+                    DTD Validation
+                </h3>
+                <p>
+                    Checks whether the XML document follows the
+                    structure and element rules defined in a DTD schema.
+                </p>
+            </div>
+
+            <div class="schema-box">
+                <h3>
+                    <i class="fa-solid fa-code"></i>
+                    XSD Validation
+                </h3>
+                <p>
+                    Checks XML elements, attributes, data types and
+                    structural rules using an XML Schema Definition.
+                </p>
+            </div>
+
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('dtd_xsd_validation') }}"
+              enctype="multipart/form-data">
+
+            <label class="upload-label" for="xml_file">
+                Select XML File *
+            </label>
+
+            <input
+                type="file"
+                id="xml_file"
+                name="xml_file"
+                class="file-input"
+                accept=".xml"
+                required
+            >
+
+            <label class="upload-label" for="dtd_file">
+                Select DTD Schema
+                <span class="optional-text">(Optional)</span>
+            </label>
+
+            <input
+                type="file"
+                id="dtd_file"
+                name="dtd_file"
+                class="file-input"
+                accept=".dtd"
+            >
+
+            <label class="upload-label" for="xsd_file">
+                Select XSD Schema
+                <span class="optional-text">(Optional)</span>
+            </label>
+
+            <input
+                type="file"
+                id="xsd_file"
+                name="xsd_file"
+                class="file-input"
+                accept=".xsd"
+            >
+
+            <button type="submit" class="validate-btn">
+                <i class="fa-solid fa-check-double"></i>
+                Validate XML
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if error %}
+    <div class="error-message">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        {{ error }}
+    </div>
+    {% endif %}
+
+    {% if results %}
+
+    <div class="validation-card">
+
+        <h2 class="validation-title">
+            <i class="fa-solid fa-chart-simple"></i>
+            Validation Results
+        </h2>
+
+        <p class="file-name">
+            <i class="fa-solid fa-file-code"></i>
+            File: {{ filename }}
+        </p>
+
+        {% for result in results %}
+        <div class="result-card">
+
+            <div class="result-header">
+                <h3>{{ result.name }}</h3>
+
+                <span class="status
+                    {% if result.status|lower == 'success' %}
+                        success
+                    {% elif result.status|lower == 'skipped' %}
+                        skipped
+                    {% else %}
+                        failed
+                    {% endif %}">
+                    {{ result.status }}
+                </span>
+            </div>
+
+            <p class="result-message">{{ result.message }}</p>
+
+        </div>
+        {% endfor %}
+
+        <div class="validation-actions">
+
+            <a href="{{ url_for('dtd_xsd_validation') }}"
+               class="action-btn secondary">
+                <i class="fa-solid fa-rotate"></i>
+                Validate Another File
+            </a>
+
+            <a href="{{ url_for('index') }}"
+               class="action-btn">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+{% endblock %}

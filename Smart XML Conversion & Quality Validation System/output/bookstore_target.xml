@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bookstore>
+  <book id="B101">
+    <title>The Hidden Garden</title>
+    <author>Meera Rao</author>
+    <category>Fiction</category>
+    <price>399.50</price>
+    <publishedYear>2022</publishedYear>
+  </book>
+  <book id="B102">
+    <title>Ocean Discoveries</title>
+    <author>Arjun Kumar</author>
+    <category>Science</category>
+    <price>550.00</price>
+    <publishedYear>2024</publishedYear>
+  </book>
+</bookstore>

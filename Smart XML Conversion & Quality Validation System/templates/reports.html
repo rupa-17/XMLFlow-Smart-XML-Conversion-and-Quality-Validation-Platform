@@ -1,0 +1,249 @@
+
+{% extends "base.html" %}
+
+{% block title %}Reports | XMLFlow{% endblock %}
+
+{% block heading %}Reports{% endblock %}
+
+{% block extra_css %}
+<style>
+.reports-page {
+    padding: 10px 5px 30px;
+    color: #172b4d;
+}
+
+.reports-intro {
+    margin-bottom: 25px;
+}
+
+.reports-intro h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.reports-intro p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.report-card {
+    background: white;
+    border: 1px solid #e5edf7;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(30,80,140,0.04);
+}
+
+.report-card h3 {
+    font-size: 25px;
+    margin: 8px 0;
+}
+
+.report-card p {
+    color: #8290a5;
+    font-size: 13px;
+}
+
+.report-card i {
+    color: #2878d0;
+    font-size: 22px;
+}
+
+.report-table-card {
+    background: white;
+    border: 1px solid #e5edf7;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(30,80,140,0.04);
+}
+
+.report-table-card h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.report-table-wrapper {
+    overflow-x: auto;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.report-table th {
+    background: #f3f7fc;
+    color: #61738c;
+    text-align: left;
+    padding: 14px;
+    font-size: 12px;
+}
+
+.report-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #edf1f7;
+    font-size: 13px;
+}
+
+.report-download {
+    display: inline-block;
+    padding: 8px 12px;
+    background: #eaf3ff;
+    color: #1768b3;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.report-download:hover {
+    background: #d6e9ff;
+}
+
+.report-empty {
+    text-align: center;
+    padding: 45px 15px;
+    color: #8290a5;
+}
+
+.report-empty i {
+    font-size: 38px;
+    color: #a8c9ed;
+    margin-bottom: 15px;
+}
+
+.report-empty h3 {
+    color: #344b68;
+    margin-bottom: 8px;
+}
+
+@media(max-width:700px) {
+    .report-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .report-table-card {
+        padding: 16px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="reports-page">
+
+    <div class="reports-intro">
+        <h2>XML Processing Reports</h2>
+        <p>View detailed processing records and download available reports.</p>
+    </div>
+
+    <div class="report-summary">
+
+        <div class="report-card">
+            <i class="fa-solid fa-file-lines"></i>
+            <h3>{{ reports|length }}</h3>
+            <p>Total Processing Reports</p>
+        </div>
+
+        <div class="report-card">
+            <i class="fa-solid fa-download"></i>
+            <h3>{{ reports|selectattr('has_report')|list|length }}</h3>
+            <p>Available Downloadable Reports</p>
+        </div>
+
+    </div>
+
+    <div class="report-table-card">
+
+        <h3>Detailed Processing Reports</h3>
+
+        <div class="report-table-wrapper">
+
+            <table class="report-table">
+
+                <thead>
+                    <tr>
+                        <th>INPUT FILE</th>
+                        <th>OUTPUT FILE</th>
+                        <th>STATUS</th>
+                        <th>DATE & TIME</th>
+                        <th>MESSAGE</th>
+                        <th>REPORT</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in reports %}
+
+                    <tr>
+
+                        <td>{{ item.input_file }}</td>
+
+                        <td>{{ item.output_file or '-' }}</td>
+
+                        <td>
+                            {% if item.status|string|upper == 'SUCCESS' %}
+                                <span style="color:#16834b;font-weight:600;">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Success
+                                </span>
+                            {% else %}
+                                <span style="color:#d14343;font-weight:600;">
+                                    <i class="fa-solid fa-circle-xmark"></i>
+                                    Failed
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ item.processed_at or '-' }}</td>
+
+                        <td>{{ item.message or '-' }}</td>
+
+                        <td>
+                            {% if item.has_report %}
+                                <a class="report-download"
+                                   href="{{ url_for('download_report', result_id=item.id) }}">
+                                    <i class="fa-solid fa-download"></i>
+                                    Download
+                                </a>
+                            {% else %}
+                                <span style="color:#8290a5;">Not available</span>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6">
+                            <div class="report-empty">
+                                <i class="fa-solid fa-folder-open"></i>
+                                <h3>No Reports Available</h3>
+                                <p>Your XML processing reports will appear here.</p>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

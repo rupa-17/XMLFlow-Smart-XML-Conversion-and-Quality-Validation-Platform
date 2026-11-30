@@ -1,0 +1,508 @@
+
+{% extends "base.html" %}
+
+{% block title %}Processing Results | XMLFlow{% endblock %}
+
+{% block heading %}Processing Results{% endblock %}
+
+{% block extra_css %}
+<style>
+    .results-page {
+        width: 100%;
+        padding: 10px 0 30px;
+        color: #172b4d;
+    }
+
+    .results-header {
+        background: #ffffff;
+        border: 1px solid #e3ebf5;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 22px;
+        box-shadow: 0 4px 18px rgba(30, 80, 140, 0.05);
+    }
+
+    .results-header h2 {
+        font-size: 23px;
+        margin-bottom: 8px;
+    }
+
+    .results-header p {
+        color: #718096;
+        font-size: 14px;
+    }
+
+    .result-status {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-top: 20px;
+        padding: 17px;
+        border-radius: 12px;
+    }
+
+    .result-status.success {
+        background: #eafaf1;
+        border: 1px solid #b8ebcd;
+        color: #167a43;
+    }
+
+    .result-status.failed {
+        background: #fff0f0;
+        border: 1px solid #f3caca;
+        color: #c0392b;
+    }
+
+    .result-status i {
+        font-size: 27px;
+    }
+
+    .result-status h3 {
+        font-size: 17px;
+        margin-bottom: 4px;
+    }
+
+    .result-status p {
+        font-size: 13px;
+        margin: 0;
+        color: inherit;
+    }
+
+    .results-section {
+        background: #ffffff;
+        border: 1px solid #e3ebf5;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 22px;
+        box-shadow: 0 4px 18px rgba(30, 80, 140, 0.05);
+    }
+
+    .results-section h3 {
+        font-size: 18px;
+        margin-bottom: 18px;
+    }
+
+    .file-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .detail-box {
+        background: #f7f9fc;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #e9eef5;
+        min-width: 0;
+    }
+
+    .detail-box span {
+        display: block;
+        color: #718096;
+        font-size: 12px;
+        margin-bottom: 7px;
+    }
+
+    .detail-box strong {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .stage-list {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .stage-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px;
+        border: 1px solid #e5ebf3;
+        border-radius: 11px;
+        background: #ffffff;
+    }
+
+    .stage-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        font-size: 16px;
+    }
+
+    .stage-icon.success {
+        background: #e6f8ed;
+        color: #15934d;
+    }
+
+    .stage-icon.failed {
+        background: #ffebeb;
+        color: #d83a3a;
+    }
+
+    .stage-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .stage-info h4 {
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .stage-info p {
+        font-size: 13px;
+        line-height: 1.6;
+        color: #718096;
+        overflow-wrap: anywhere;
+        margin: 0;
+    }
+
+    .stage-badge {
+        display: inline-block;
+        margin-top: 9px;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .stage-badge.success {
+        color: #167a43;
+        background: #e6f8ed;
+    }
+
+    .stage-badge.failed {
+        color: #c0392b;
+        background: #ffebeb;
+    }
+
+    .error-box {
+        background: #fff5f5;
+        border: 1px solid #f4cccc;
+        border-radius: 10px;
+        padding: 16px;
+        margin-top: 15px;
+        color: #a93226;
+    }
+
+    .error-box h4 {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .error-box p {
+        font-size: 13px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+        margin: 0;
+    }
+
+    .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .result-btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .result-btn.primary {
+        background: #2563eb;
+        color: #ffffff;
+    }
+
+    .result-btn.primary:hover {
+        background: #174bb5;
+        color: #ffffff;
+    }
+
+    .result-btn.secondary {
+        background: #edf3fc;
+        color: #2454a6;
+    }
+
+    .result-btn.secondary:hover {
+        background: #dce8fa;
+        color: #174bb5;
+    }
+
+    .result-btn.disabled {
+        background: #e5e7eb;
+        color: #8a94a3;
+        pointer-events: none;
+    }
+
+    .result-note {
+        color: #718096;
+        font-size: 12px;
+        margin-top: 15px;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 650px) {
+        .file-details {
+            grid-template-columns: 1fr;
+        }
+
+        .results-header,
+        .results-section {
+            padding: 18px;
+        }
+
+        .result-actions {
+            flex-direction: column;
+        }
+
+        .result-btn {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="results-page">
+
+    <!-- OVERALL RESULT -->
+
+    <div class="results-header">
+
+        <h2>XML Processing Summary</h2>
+
+        <p>
+            Review your XML validation and transformation results.
+        </p>
+
+        {% if result["status"] == "SUCCESS" %}
+
+        <div class="result-status success">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <div>
+                <h3>Processing Completed Successfully</h3>
+                <p>Your XML file passed validation and conversion.</p>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="result-status failed">
+
+            <i class="fa-solid fa-circle-xmark"></i>
+
+            <div>
+                <h3>Processing Failed</h3>
+                <p>Your XML file could not complete the processing workflow.</p>
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- FILE INFORMATION -->
+
+    <div class="results-section">
+
+        <h3>
+            <i class="fa-solid fa-file-code"></i>
+            File Information
+        </h3>
+
+        <div class="file-details">
+
+            <div class="detail-box">
+                <span>Input XML File</span>
+                <strong>{{ result["input_file"] }}</strong>
+            </div>
+
+            <div class="detail-box">
+                <span>Output XML File</span>
+                <strong>
+                    {{ result["output_file"] or "Not generated" }}
+                </strong>
+            </div>
+
+            <div class="detail-box">
+                <span>Processing Status</span>
+                <strong>{{ result["status"] }}</strong>
+            </div>
+
+            <div class="detail-box">
+                <span>Processing ID</span>
+                <strong>#{{ result["id"] }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- VALIDATION AND TRANSFORMATION STAGES -->
+
+    <div class="results-section">
+
+        <h3>
+            <i class="fa-solid fa-list-check"></i>
+            Validation & Transformation Details
+        </h3>
+
+        <div class="stage-list">
+
+            {% for stage in stages %}
+
+            <div class="stage-card">
+
+                <div class="stage-icon {{ stage['status']|lower }}">
+
+                    {% if stage["status"] == "SUCCESS" %}
+                        <i class="fa-solid fa-check"></i>
+                    {% else %}
+                        <i class="fa-solid fa-xmark"></i>
+                    {% endif %}
+
+                </div>
+
+                <div class="stage-info">
+
+                    <h4>{{ stage["name"] }}</h4>
+
+                    <p>{{ stage["message"] }}</p>
+
+                    <span class="stage-badge {{ stage['status']|lower }}">
+                        {{ stage["status"] }}
+                    </span>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% if result["status"] == "FAILED" %}
+
+        <div class="error-box">
+
+            <h4>
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Error Details
+            </h4>
+
+            <p>{{ result["message"] }}</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ACTIONS -->
+
+    <div class="results-section">
+
+        <h3>
+            <i class="fa-solid fa-download"></i>
+            Download & Actions
+        </h3>
+
+        <div class="result-actions">
+
+            {% if result["output_file"] %}
+
+            <a href="{{ url_for('view_output', filename=result['output_file']) }}"
+               target="_blank"
+               class="result-btn secondary">
+
+                <i class="fa-solid fa-eye"></i>
+                View Converted XML
+
+            </a>
+
+<a href="{{ url_for('xml_tree_viewer', filename=result['input_file']) }}"
+   class="result-btn secondary">
+
+    <i class="fa-solid fa-diagram-project"></i>
+    View XML Tree
+
+</a>
+
+
+            <a href="{{ url_for('download_output', filename=result['output_file']) }}"
+               class="result-btn primary">
+
+                <i class="fa-solid fa-download"></i>
+                Download Converted XML
+
+            </a>
+
+            {% else %}
+
+            <span class="result-btn disabled">
+                <i class="fa-solid fa-ban"></i>
+                Converted XML Not Available
+            </span>
+
+            {% endif %}
+
+            <a href="{{ url_for('download_report', result_id=result['id']) }}"
+               class="result-btn secondary">
+
+                <i class="fa-solid fa-file-lines"></i>
+                Download Processing Report
+
+            </a>
+
+            <a href="{{ url_for('upload') }}"
+               class="result-btn secondary">
+
+                <i class="fa-solid fa-upload"></i>
+                Upload Another XML
+
+            </a>
+
+            <a href="{{ url_for('history') }}"
+               class="result-btn secondary">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                View History
+
+            </a>
+
+        </div>
+
+        <p class="result-note">
+            XMLFlow validates the source XML, transforms it using XSLT,
+            and validates the generated XML against the target XSD.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

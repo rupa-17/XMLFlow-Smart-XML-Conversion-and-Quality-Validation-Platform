@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<EmployeeRecord>
+  <EmployeeID>101</EmployeeID>
+  <FullName>Rupa</FullName>
+  <Team>CSE</Team>
+  <MonthlySalary>35000</MonthlySalary>
+  <City>Hyderabad</City>
+</EmployeeRecord>

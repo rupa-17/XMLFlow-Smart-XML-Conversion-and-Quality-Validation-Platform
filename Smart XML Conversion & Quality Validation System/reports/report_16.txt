@@ -1,0 +1,36 @@
+XMLFLOW - PROCESSING REPORT
+==================================================
+
+Report ID: 16
+Input File: mixed-content.xml
+Output File: mixed-content_target.xml
+Status: SUCCESS
+Message: XML is well-formed and was processed successfully. Schema validation and XSLT were skipped because matching schema files and stylesheet were not supplied.
+Processed At: 29-11-2026 20:45:55
+
+PROCESSING DETAILS
+--------------------------------------------------
+
+Stage: XML Parsing
+Status: SUCCESS
+Message: XML file is well-formed and parsed successfully.
+
+Stage: DTD Validation
+Status: SKIPPED
+Message: No matching DTD schema was supplied for this XML file.
+
+Stage: Source XSD Validation
+Status: SKIPPED
+Message: No matching XSD schema was supplied for this XML file.
+
+Stage: XSLT Transformation
+Status: SKIPPED
+Message: No custom XSLT stylesheet was supplied. Original XML is preserved.
+
+Stage: Target XSD Validation
+Status: SKIPPED
+Message: No target XSD schema was supplied.
+
+Stage: Output Generation
+Status: SUCCESS
+Message: Output XML file was generated successfully.

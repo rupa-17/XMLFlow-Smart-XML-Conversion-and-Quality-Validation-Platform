@@ -1,0 +1,19 @@
+{
+    "Employee": {
+        "EmpID": {
+            "#text": "102"
+        },
+        "EmpName": {
+            "#text": "Rahul"
+        },
+        "Department": {
+            "#text": "IT"
+        },
+        "Salary": {
+            "#text": "45000"
+        },
+        "Location": {
+            "#text": "Chennai"
+        }
+    }
+}

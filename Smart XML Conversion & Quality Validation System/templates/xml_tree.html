@@ -1,0 +1,319 @@
+
+{% extends "base.html" %}
+
+{% block title %}XML Tree Viewer | XMLFlow{% endblock %}
+
+{% block heading %}XML Tree Viewer{% endblock %}
+
+{% block extra_css %}
+<style>
+    .xml-tree-page {
+        width: 100%;
+        padding: 10px 0 30px;
+    }
+
+    .xml-tree-header {
+        margin-bottom: 25px;
+    }
+
+    .xml-tree-header h2 {
+        color: #172b4d;
+        font-size: 23px;
+        margin-bottom: 8px;
+    }
+
+    .xml-tree-header p {
+        color: #718096;
+        font-size: 14px;
+    }
+
+    .xml-tree-card {
+        background: #ffffff;
+        border: 1px solid #e3ebf5;
+        border-radius: 14px;
+        padding: 25px;
+        box-shadow: 0 4px 18px rgba(30, 80, 140, 0.05);
+    }
+
+    .xml-tree-card h3 {
+        color: #173c68;
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .xml-tree-description {
+        color: #718096;
+        font-size: 13px;
+        margin-bottom: 22px;
+    }
+
+    .xml-file-list {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .xml-file-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 17px;
+        background: #f8faff;
+        border: 1px solid #e3ebf5;
+        border-radius: 10px;
+        transition: 0.2s ease;
+    }
+
+    .xml-file-item:hover {
+        background: #f0f5fc;
+        border-color: #b9cde8;
+    }
+
+    .xml-file-info {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 0;
+    }
+
+    .xml-file-icon {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e5efff;
+        color: #2454a6;
+        border-radius: 9px;
+        font-size: 18px;
+    }
+
+    .xml-file-name {
+        color: #243b53;
+        font-size: 14px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .xml-file-type {
+        color: #8492a6;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .xml-view-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-shrink: 0;
+        padding: 10px 16px;
+        background: #173c68;
+        color: #ffffff;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+    .xml-view-btn:hover {
+        background: #24588d;
+        color: #ffffff;
+    }
+
+    .xml-empty-state {
+        text-align: center;
+        padding: 45px 20px;
+        background: #f8faff;
+        border: 1px dashed #cbd8e9;
+        border-radius: 12px;
+    }
+
+    .xml-empty-state i {
+        color: #7b9ac2;
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+
+    .xml-empty-state h3 {
+        color: #243b53;
+        margin-bottom: 8px;
+    }
+
+    .xml-empty-state p {
+        color: #718096;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .xml-upload-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 18px;
+        background: #173c68;
+        color: white;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .xml-upload-btn:hover {
+        background: #24588d;
+        color: white;
+    }
+
+    .xml-file-count {
+        display: inline-block;
+        padding: 5px 11px;
+        background: #eaf2ff;
+        color: #2454a6;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    @media(max-width: 600px) {
+
+        .xml-tree-card {
+            padding: 17px;
+        }
+
+        .xml-file-item {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .xml-view-btn {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="xml-tree-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="xml-tree-header">
+
+        <h2>
+            <i class="fa-solid fa-diagram-project"></i>
+            XML Structure Explorer
+        </h2>
+
+        <p>
+            Select an XML document to explore its elements,
+            attributes and parent-child hierarchy.
+        </p>
+
+    </div>
+
+
+    <!-- XML FILE CARD -->
+
+    <div class="xml-tree-card">
+
+        <h3>
+            <i class="fa-solid fa-folder-open"></i>
+            Available XML Files
+        </h3>
+
+        <p class="xml-tree-description">
+            Choose a previously processed XML file to view its
+            complete tree structure.
+        </p>
+
+
+        {% if files %}
+
+            <div class="xml-file-count">
+                {{ files|length }} XML file(s) available
+            </div>
+
+            <div class="xml-file-list">
+
+                {% for file in files %}
+
+                    <div class="xml-file-item">
+
+                        <div class="xml-file-info">
+
+                            <div class="xml-file-icon">
+                                <i class="fa-solid fa-file-code"></i>
+                            </div>
+
+                            <div>
+
+                                <div class="xml-file-name">
+                                    {{ file["input_file"] }}
+                                </div>
+
+                                <div class="xml-file-type">
+                                    XML Document
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{{ url_for(
+                                'xml_tree_viewer',
+                                filename=file['input_file']
+                            ) }}"
+                            class="xml-view-btn"
+                        >
+
+                            <i class="fa-solid fa-eye"></i>
+                            View Tree
+
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="xml-empty-state">
+
+                <i class="fa-solid fa-folder-open"></i>
+
+                <h3>No XML Files Found</h3>
+
+                <p>
+                    You have not processed any XML files yet.
+                    Upload an XML file to explore its structure.
+                </p>
+
+                <a
+                    href="{{ url_for('upload') }}"
+                    class="xml-upload-btn"
+                >
+
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    Upload XML File
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

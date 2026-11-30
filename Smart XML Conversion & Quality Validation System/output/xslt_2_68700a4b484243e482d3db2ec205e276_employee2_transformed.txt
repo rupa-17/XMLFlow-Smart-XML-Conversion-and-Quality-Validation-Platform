@@ -1,0 +1,5 @@
+EmpID: 102
+EmpName: Rahul
+Department: IT
+Salary: 45000
+Location: Chennai

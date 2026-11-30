@@ -1,0 +1,229 @@
+
+{% extends "base.html" %}
+
+{% block title %}XML Comparison | XMLFlow{% endblock %}
+
+{% block heading %}XML Comparison{% endblock %}
+
+{% block content %}
+
+<style>
+.comparison-container {
+    width: 100%;
+}
+
+.comparison-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+.comparison-card h2 {
+    color: #172b4d;
+    margin-bottom: 10px;
+}
+
+.comparison-description {
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+.file-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.file-box {
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 25px;
+    background: #f8faff;
+}
+
+.file-box label {
+    display: block;
+    font-weight: 600;
+    color: #172b4d;
+    margin-bottom: 15px;
+}
+
+.file-box input {
+    width: 100%;
+}
+
+.compare-button {
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.compare-button:hover {
+    background: #1d4ed8;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.comparison-table th {
+    background: #f1f5f9;
+    color: #172b4d;
+}
+
+.status-changed { color: #d97706; font-weight: 600; }
+.status-added { color: #16a34a; font-weight: 600; }
+.status-removed { color: #dc2626; font-weight: 600; }
+
+.comparison-message {
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.comparison-error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.comparison-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+@media (max-width: 700px) {
+    .file-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-card {
+        padding: 20px;
+    }
+}
+</style>
+
+<div class="comparison-container">
+
+    <div class="comparison-card">
+
+        <h2>Compare Two XML Files</h2>
+
+        <p class="comparison-description">
+            Upload two XML files to identify changed, added, and removed elements.
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('xml_comparison') }}"
+              enctype="multipart/form-data">
+
+            <div class="file-grid">
+
+                <div class="file-box">
+                    <label>Original XML File</label>
+                    <input type="file"
+                           name="old_file"
+                           accept=".xml"
+                           required>
+                </div>
+
+                <div class="file-box">
+                    <label>Updated XML File</label>
+                    <input type="file"
+                           name="new_file"
+                           accept=".xml"
+                           required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="compare-button">
+                <i class="fa-solid fa-code-compare"></i>
+                Compare XML Files
+            </button>
+
+        </form>
+
+        {% if error %}
+            <div class="comparison-message comparison-error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+    </div>
+
+    {% if submitted and not error %}
+
+        <div class="comparison-card">
+
+            <h2>Comparison Results</h2>
+
+            <p class="comparison-description">
+                Original: {{ old_filename }} |
+                Updated: {{ new_filename }}
+            </p>
+
+            {% if differences %}
+
+                <p>
+                    Total differences found:
+                    <strong>{{ differences|length }}</strong>
+                </p>
+
+                <table class="comparison-table">
+
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Element</th>
+                            <th>Original Value</th>
+                            <th>Updated Value</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in differences %}
+                        <tr>
+                            <td class="status-{{ item.type|lower }}">
+                                {{ item.type }}
+                            </td>
+                            <td>{{ item.element }}</td>
+                            <td>{{ item.old_value }}</td>
+                            <td>{{ item.new_value }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            {% else %}
+
+                <div class="comparison-message comparison-success">
+                    No differences found. Both XML files have matching content.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

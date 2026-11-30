@@ -1,0 +1,20 @@
+XMLFLOW - PROCESSING REPORT
+==================================================
+
+Report ID: 4
+Input File: sample_employee.xml
+Output File: Not generated
+Status: FAILED
+Message: DTD validation failed: No declaration for element employee; No declaration for element id; No declaration for element name; No declaration for element department; No declaration for element salary; No declaration for element location
+Processed At: 28-11-2026 22:44:37
+
+PROCESSING DETAILS
+--------------------------------------------------
+
+Stage: XML Parsing
+Status: SUCCESS
+Message: XML file was opened and parsed successfully.
+
+Stage: DTD Validation
+Status: FAILED
+Message: No declaration for element employee; No declaration for element id; No declaration for element name; No declaration for element department; No declaration for element salary; No declaration for element location

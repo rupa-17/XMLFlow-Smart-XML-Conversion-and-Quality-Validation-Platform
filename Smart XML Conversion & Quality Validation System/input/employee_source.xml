@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Employee>
+    <EmpID>101</EmpID>
+    <EmpName>Rupa</EmpName>
+    <Department>CSE</Department>
+    <Salary>35000</Salary>
+    <Location>Hyderabad</Location>
+</Employee>

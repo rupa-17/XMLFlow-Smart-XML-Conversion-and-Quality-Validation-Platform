@@ -1,0 +1,20 @@
+XMLFLOW - PROCESSING REPORT
+==================================================
+
+Report ID: 18
+Input File: mixed-content.xml
+Output File: Not generated
+Status: FAILED
+Message: DTD validation failed: No declaration for element article; No declaration for element title; No declaration for element author; No declaration for element content; No declaration for element emphasis; No declaration for element example; No declaration for element code; No declaration for element list; No declaration for element item; No declaration for element item; No declaration for element item
+Processed At: 29-11-2026 20:59:39
+
+PROCESSING DETAILS
+--------------------------------------------------
+
+Stage: XML Parsing
+Status: SUCCESS
+Message: XML is well-formed and parsed successfully.
+
+Stage: DTD Validation
+Status: FAILED
+Message: No declaration for element article; No declaration for element title; No declaration for element author; No declaration for element content; No declaration for element emphasis; No declaration for element example; No declaration for element code; No declaration for element list; No declaration for element item; No declaration for element item; No declaration for element item

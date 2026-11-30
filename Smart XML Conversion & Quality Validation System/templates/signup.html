@@ -1,0 +1,389 @@
+
+{% extends "auth_base.html" %}
+
+{% block title %}Create Account | XMLFlow{% endblock %}
+
+{% block extra_css %}
+<style>
+    .signup-split-page {
+        min-height: 100vh;
+        display: flex;
+        background: #ffffff;
+        font-family: Arial, sans-serif;
+    }
+
+    /* LEFT BRANDING PANEL */
+    .signup-brand-panel {
+        width: 45%;
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 55px 65px;
+        box-sizing: border-box;
+        color: #ffffff;
+        background: linear-gradient(145deg, #071a35, #102f59, #0755a0);
+    }
+
+    .signup-brand-logo {
+        font-size: 27px;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        color: #ffffff;
+    }
+
+    .signup-brand-logo i {
+        color: #69baff;
+        margin-right: 10px;
+    }
+
+    .signup-brand-content {
+        position: relative;
+        z-index: 2;
+        max-width: 490px;
+    }
+
+    .signup-brand-content h1 {
+        font-size: 43px;
+        line-height: 1.25;
+        margin-bottom: 20px;
+        color: #f5f9ff !important;
+        text-shadow: 0 2px 12px rgba(160, 205, 255, 0.15);
+    }
+
+    .signup-brand-content h1 span {
+        color: #83c5ff;
+        text-shadow: 0 0 16px rgba(83, 173, 255, 0.35);
+    }
+
+    .signup-brand-content p {
+        color: #c4d5e9;
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+
+    .signup-brand-features {
+        display: flex;
+        flex-direction: column;
+        gap: 19px;
+    }
+
+    .signup-feature {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #e2edfa;
+        font-size: 14px;
+    }
+
+    .signup-feature i {
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(112, 183, 255, 0.15);
+        color: #83c5ff;
+        border-radius: 9px;
+    }
+
+    .signup-brand-bottom {
+        color: #9eb7d3;
+        font-size: 12px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .signup-brand-decoration {
+        position: absolute;
+        width: 330px;
+        height: 330px;
+        border: 1px solid rgba(150, 200, 255, 0.12);
+        border-radius: 50%;
+        right: -130px;
+        bottom: -100px;
+        box-shadow: 0 0 0 35px rgba(150, 200, 255, 0.035),
+                    0 0 0 70px rgba(150, 200, 255, 0.025);
+    }
+
+    /* RIGHT SIGNUP PANEL */
+    .signup-form-panel {
+        width: 55%;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 25px;
+        box-sizing: border-box;
+        background: #ffffff;
+    }
+
+    .signup-form-card {
+        width: 100%;
+        max-width: 440px;
+    }
+
+    .signup-form-card h2 {
+        color: #102746;
+        font-size: 30px;
+        margin-bottom: 9px;
+    }
+
+    .signup-subtitle {
+        color: #8492a6;
+        font-size: 14px;
+        margin-bottom: 28px;
+    }
+
+    .signup-input-group {
+        margin-bottom: 19px;
+    }
+
+    .signup-input-group label {
+        display: block;
+        color: #263b56;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+    .signup-input-box {
+        position: relative;
+        width: 100%;
+    }
+
+    .signup-input-box i {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #8797ad;
+        pointer-events: none;
+    }
+
+    .signup-input-box input {
+        width: 100%;
+        height: 52px;
+        padding: 0 15px 0 58px !important;
+        box-sizing: border-box;
+        border: 1px solid #dce4ef;
+        border-radius: 9px;
+        outline: none;
+        font-size: 14px;
+        color: #263b56;
+        background: #fbfcfe;
+        transition: 0.2s;
+    }
+
+    .signup-input-box input:focus {
+        border-color: #2684e8;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(38, 132, 232, 0.09);
+    }
+
+    .signup-input-box input::placeholder {
+        color: #a1adbd;
+    }
+
+    .signup-submit-button {
+        width: 100%;
+        height: 53px;
+        border: none;
+        border-radius: 9px;
+        background: linear-gradient(100deg, #1266c3, #2588ec);
+        color: white;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 8px;
+        transition: 0.2s;
+        box-shadow: 0 5px 14px rgba(25, 112, 205, 0.2);
+    }
+
+    .signup-submit-button:hover {
+        background: linear-gradient(100deg, #0c55a8, #1676d5);
+        transform: translateY(-1px);
+    }
+
+    .signup-login-link {
+        text-align: center;
+        color: #8492a6;
+        font-size: 13px;
+        margin-top: 25px;
+    }
+
+    .signup-login-link a {
+        color: #1676d5;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .signup-login-link a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 850px) {
+        .signup-brand-panel {
+            display: none;
+        }
+
+        .signup-form-panel {
+            width: 100%;
+            min-height: 100vh;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .signup-form-panel {
+            padding: 25px 20px;
+        }
+
+        .signup-form-card h2 {
+            font-size: 26px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="signup-split-page">
+
+    <!-- LEFT BRANDING PANEL -->
+    <div class="signup-brand-panel">
+
+        <div class="signup-brand-logo">
+            <i class="fa-solid fa-code"></i> XMLFlow
+        </div>
+
+        <div class="signup-brand-content">
+            <h1>
+                Start Your
+                <span>XML Journey.</span>
+            </h1>
+
+            <p>
+                Create your XMLFlow account and explore a smarter way
+                to validate, transform, extract and manage XML data.
+            </p>
+
+            <div class="signup-brand-features">
+                <div class="signup-feature">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Reliable XML Validation</span>
+                </div>
+
+                <div class="signup-feature">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Smart XML Transformation</span>
+                </div>
+
+                <div class="signup-feature">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Powerful XPath Data Extraction</span>
+                </div>
+
+                <div class="signup-feature">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Reports and Processing History</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="signup-brand-bottom">
+            © 2026 XMLFlow. All rights reserved.
+        </div>
+
+        <div class="signup-brand-decoration"></div>
+    </div>
+
+    <!-- RIGHT SIGNUP FORM -->
+    <div class="signup-form-panel">
+
+        <div class="signup-form-card">
+
+            <h2>Create Account</h2>
+
+            <p class="signup-subtitle">
+                Sign up to get started with XMLFlow
+            </p>
+
+            <form method="POST" action="{{ url_for('signup') }}">
+
+                <div class="signup-input-group">
+                    <label>Full Name</label>
+
+                    <div class="signup-input-box">
+                        <i class="fa-regular fa-user"></i>
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="signup-input-group">
+                    <label>Email Address</label>
+
+                    <div class="signup-input-box">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="signup-input-group">
+                    <label>Password</label>
+
+                    <div class="signup-input-box">
+                        <i class="fa-solid fa-lock"></i>
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Create a password (minimum 8 characters)"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="signup-input-group">
+                    <label>Confirm Password</label>
+
+                    <div class="signup-input-box">
+                        <i class="fa-solid fa-lock"></i>
+                        <input
+                            type="password"
+                            name="confirm_password"
+                            placeholder="Re-enter your password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <button type="submit" class="signup-submit-button">
+                    Create Account
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <div class="signup-login-link">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Login</a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

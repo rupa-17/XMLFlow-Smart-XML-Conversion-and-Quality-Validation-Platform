@@ -1,0 +1,217 @@
+
+{% extends "base.html" %}
+
+{% block title %}XML Tree Viewer | XMLFlow{% endblock %}
+{% block heading %}XML Tree Viewer{% endblock %}
+
+{% block extra_css %}
+<style>
+    .tree-page {
+        width: 100%;
+    }
+
+    .tree-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+        margin-bottom: 22px;
+    }
+
+    .tree-heading {
+        color: #173c68;
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .tree-description {
+        color: #64748b;
+        margin-bottom: 20px;
+    }
+
+    .tree-file {
+        background: #f1f5f9;
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        color: #173c68;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .tree-container {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 22px;
+        overflow-x: auto;
+    }
+
+    .tree-node {
+        margin-left: 20px;
+        padding-left: 15px;
+        border-left: 2px solid #cbd5e1;
+    }
+
+    .tree-node.root {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+    }
+
+    .tree-item {
+        margin: 9px 0;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .tree-tag {
+        color: #173c68;
+        font-weight: 700;
+    }
+
+    .tree-value {
+        color: #15803d;
+        margin-left: 7px;
+    }
+
+    .tree-attributes {
+        color: #b45309;
+        font-size: 13px;
+        margin-left: 8px;
+    }
+
+    .tree-children {
+        margin-top: 5px;
+    }
+
+    .tree-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .tree-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: 600;
+        background: #173c68;
+        color: white;
+        transition: 0.2s;
+    }
+
+    .tree-btn:hover {
+        background: #102b4d;
+        color: white;
+    }
+
+    .tree-btn.secondary {
+        background: #e2e8f0;
+        color: #173c68;
+    }
+
+    .tree-btn.secondary:hover {
+        background: #cbd5e1;
+    }
+
+    .empty-value {
+        color: #94a3b8;
+        font-style: italic;
+    }
+</style>
+{% endblock %}
+
+
+{% macro render_node(node, root=false) %}
+<div class="tree-node {% if root %}root{% endif %}">
+
+    <div class="tree-item">
+        <span class="tree-tag">
+            <i class="fa-solid fa-folder"></i>
+            {{ node.tag }}
+        </span>
+
+        {% if node.attributes %}
+            <span class="tree-attributes">
+                {% for key, value in node.attributes.items() %}
+                    {{ key }}: {{ value }}
+                {% endfor %}
+            </span>
+        {% endif %}
+
+        {% if node.text %}
+            <span class="tree-value">
+                {{ node.text }}
+            </span>
+        {% endif %}
+    </div>
+
+    {% if node.children %}
+        <div class="tree-children">
+            {% for child in node.children %}
+                {{ render_node(child) }}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+</div>
+{% endmacro %}
+
+
+{% block content %}
+<div class="tree-page">
+
+    <div class="tree-card">
+
+        <h2 class="tree-heading">
+            <i class="fa-solid fa-sitemap"></i>
+            XML Structure Viewer
+        </h2>
+
+        <p class="tree-description">
+            Explore the hierarchical structure of your XML document.
+        </p>
+
+        <div class="tree-file">
+            <i class="fa-solid fa-file-code"></i>
+            XML File: {{ filename }}
+        </div>
+
+        <div class="tree-container">
+            {{ render_node(tree, true) }}
+        </div>
+
+        <div class="tree-actions">
+
+            <a href="{{ url_for('xml_tree') }}" class="tree-btn secondary">
+                <i class="fa-solid fa-folder-open"></i>
+                XML Files
+            </a>
+
+            <a href="{{ url_for('show_result', result_id=result_id) }}"
+               class="tree-btn secondary">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Results
+            </a>
+
+            <a href="{{ url_for('upload') }}" class="tree-btn">
+                <i class="fa-solid fa-upload"></i>
+                Upload XML
+            </a>
+
+            <a href="{{ url_for('history') }}" class="tree-btn secondary">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Processing History
+            </a>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

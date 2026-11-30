@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE employee SYSTEM "employee.dtd">
+<employee>
+    <id>205</id>
+    <name>Rahul Sharma</name>
+    <department>Information Technology</department>
+    <salary>45000</salary>
+    <location>Bengaluru</location>
+</employee>

@@ -1,0 +1,261 @@
+
+{% extends "base.html" %}
+
+{% block title %}Upload & Convert | XMLFlow{% endblock %}
+
+{% block heading %}Upload & Convert{% endblock %}
+
+{% block extra_css %}
+<style>
+.upload-page {
+    padding: 10px 5px 30px;
+    color: #172b4d;
+}
+
+.upload-heading {
+    margin-bottom: 25px;
+}
+
+.upload-heading h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: #172b4d;
+}
+
+.upload-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.upload-main-card {
+    background: #ffffff;
+    border: 1px solid #e4edf8;
+    border-radius: 16px;
+    padding: 30px;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    box-shadow: 0 5px 22px rgba(30, 80, 140, 0.06);
+}
+
+.upload-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.upload-card-description {
+    color: #8290a5;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.upload-drop-area {
+    border: 2px dashed #a9c9ef;
+    background: #f5f9ff;
+    border-radius: 14px;
+    padding: 45px 20px;
+    text-align: center;
+    transition: 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+.upload-drop-area:hover {
+    border-color: #2878d0;
+    background: #edf5ff;
+}
+
+.upload-cloud-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #e2efff;
+    color: #2878d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
+    margin: 0 auto 18px;
+}
+
+.upload-drop-area h3 {
+    font-size: 18px;
+    margin-bottom: 9px;
+    color: #203653;
+}
+
+.upload-drop-area p {
+    font-size: 13px;
+    color: #8290a5;
+    margin-bottom: 20px;
+}
+
+.upload-file-input {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto 20px;
+    padding: 12px;
+    border: 1px solid #dce6f2;
+    border-radius: 8px;
+    background: white;
+    font-size: 13px;
+    color: #53657d;
+}
+
+.upload-submit-button {
+    background: #2878d0;
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.upload-submit-button:hover {
+    background: #155eae;
+    transform: translateY(-2px);
+}
+
+.upload-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.upload-info-item {
+    background: #f8fbff;
+    border: 1px solid #e8f0fa;
+    padding: 17px;
+    border-radius: 10px;
+}
+
+.upload-info-item i {
+    color: #2878d0;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.upload-info-item h4 {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.upload-info-item p {
+    color: #8290a5;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.upload-note {
+    margin-top: 20px;
+    padding: 13px 15px;
+    background: #eef6ff;
+    border-radius: 8px;
+    color: #47729f;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+    .upload-main-card {
+        padding: 20px;
+    }
+
+    .upload-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="upload-page">
+
+    <div class="upload-heading">
+        <h2>XML File Processing</h2>
+        <p>Upload, validate and transform your XML documents with XMLFlow.</p>
+    </div>
+
+    <div class="upload-main-card">
+
+        <div class="upload-card-title">
+            Upload Your XML Document
+        </div>
+
+        <div class="upload-card-description">
+            Select an XML file to begin the validation and conversion process.
+        </div>
+
+        <div class="upload-drop-area">
+
+            <div class="upload-cloud-icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+
+            <h3>Choose your XML file</h3>
+
+            <p>
+                Select an XML document from your computer.
+                Maximum file size: 10 MB.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('upload') }}"
+                  enctype="multipart/form-data">
+
+                <input
+                    type="file"
+                    name="xml_file"
+                    class="upload-file-input"
+                    accept=".xml,application/xml,text/xml"
+                    required
+                >
+
+                <button type="submit" class="upload-submit-button">
+                    <i class="fa-solid fa-upload"></i>
+                    &nbsp; Upload & Convert
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="upload-info-grid">
+
+            <div class="upload-info-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h4>DTD Validation</h4>
+                <p>Check XML document structure using DTD rules.</p>
+            </div>
+
+            <div class="upload-info-item">
+                <i class="fa-solid fa-code"></i>
+                <h4>XSD Validation</h4>
+                <p>Verify XML elements and data types against schemas.</p>
+            </div>
+
+            <div class="upload-info-item">
+                <i class="fa-solid fa-arrows-rotate"></i>
+                <h4>XSLT Conversion</h4>
+                <p>Transform source XML into the required target format.</p>
+            </div>
+
+        </div>
+
+        <div class="upload-note">
+            <i class="fa-solid fa-circle-info"></i>
+            Your XML document will pass through DTD validation,
+            source XSD validation, XSLT transformation and target XSD validation.
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

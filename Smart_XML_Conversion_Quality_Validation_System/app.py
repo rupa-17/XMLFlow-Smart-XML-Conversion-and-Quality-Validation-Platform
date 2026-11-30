@@ -1742,7 +1742,7 @@ th {
                                     get_current_user_id(),
                                     filename,
                                     output_filename,
-                                    "uccess",
+                                    "SUCCESS",
                                     f"XSLT conversion from XML to {output_format.upper()} completed successfully."
                                 )
                             )

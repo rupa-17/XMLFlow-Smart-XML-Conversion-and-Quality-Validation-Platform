@@ -3,3 +3,4 @@ Flask
 lxml
 gunicorn
 Werkzeug
+reportlab

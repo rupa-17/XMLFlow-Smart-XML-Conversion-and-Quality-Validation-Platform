@@ -1,11 +1,13 @@
 
 import sqlite3
+from pathlib import Path
 
-DATABASE = "xmlflow.db"
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE = BASE_DIR / "xmlflow.db"
 
 
 def get_db_connection():
-    connection = sqlite3.connect(DATABASE)
+    connection = sqlite3.connect(str(DATABASE))
     connection.row_factory = sqlite3.Row
     return connection
 
@@ -14,7 +16,6 @@ def init_db():
 
     connection = get_db_connection()
 
-    # Users table
     connection.execute("""
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -25,7 +26,6 @@ def init_db():
         )
     """)
 
-    # XML Processing History table
     connection.execute("""
         CREATE TABLE IF NOT EXISTS processing_history (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
